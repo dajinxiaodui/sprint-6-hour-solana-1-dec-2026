@@ -394,6 +394,9 @@ export function createBot(p: Params = DEFAULT_PARAMS) {
           // Pullback buy: price well off its window high, but buy flow has
           // returned in the last few slots.
           if (stats.high <= 0 || stats.endPrice > p.dipFromHigh * stats.high) continue;
+          // Whole-window net flow must be non-negative: the dump has flushed
+          // and buyers have already taken back at least as much as sellers
+          // gave up, so this is a turn, not a falling knife.
           if (stats.netSol < 0) continue;
           const recent = windowStats(curve, slot, p.dipRecentSlots);
           if (recent.netSol < p.dipRecentNetSol) continue;
