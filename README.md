@@ -12,17 +12,22 @@ protocol over stdin/stdout.
 
 ## Strategy
 
-Fresh pump.fun curves are mostly noise, so the bot waits until a curve has
-lived a little, then buys only on real crowd momentum: several distinct
-buyers pushing net SOL in, price climbing and holding near its recent high,
-with the newer half of the tape stronger than the older half. It starts
-small (0.2 SOL), adds only while the price keeps rising (up to 0.4 SOL per
-position), and exits on a stop loss, a trailing stop once the trade is up,
-a fade in buy flow, or a time limit — losers are cut fast and the rare
-runner is allowed to run. A small probe mechanism keeps the run above the
-guardrail of 20 distinct coins when momentum entries alone fall behind
-pace. Deterministic: no clock, no randomness, no network — two runs on the
-same data produce the same action log.
+Fresh pump.fun curves are mostly noise and chasing their spikes buys the
+top, so the bot buys pullbacks instead: a curve that has lived a little,
+fallen at least 20% off its recent high, and shows buy flow returning in
+the last few slots. It starts small (0.05 SOL), adds only while buy flow
+stays strong (up to 0.15 SOL per position), and exits on a stop loss, a
+trailing stop once the trade is up, a take-profit, a fade in buy flow, or a
+time limit — losers are cut fast and the rare recovery runner is allowed to
+run. A small probe mechanism keeps the run above the guardrail of 20
+distinct coins when dip entries alone fall behind pace. Deterministic: no
+clock, no randomness, no network — two runs on the same data produce the
+same action log.
+
+Tuned on the kit's dev window with a local parameter sweep: dip-buying lost
+the least (-0.29 SOL, max drawdown 0.029) of every family tried — momentum
+chasing, near-graduation buying, and barely trading all lost more, and the
+house pilot's momentum strategy lost -9.4 SOL on the same window.
 
 ## Run it
 
